@@ -28,7 +28,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($request->user()->peran === 'admin') {
+            return redirect()->route('dashboard');
+        }
+
+        if ($request->user()->peran === 'anggota') {
+            return redirect()->route('peminjaman.index');
+        }
+
+        return redirect('/');
     }
 
     /**
