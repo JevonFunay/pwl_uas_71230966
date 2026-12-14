@@ -158,7 +158,6 @@ class TransaksiPeminjamanController extends Controller
                 ->with('success', 'Status peminjaman berhasil diperbarui dan stok peralatan tersinkronisasi.');
         }
 
-        // Admin boleh mengubah seluruh kolom transaksi dengan integritas stok otomatis
         $validated = $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'peralatan_id' => ['required', 'exists:peralatan,id'],
